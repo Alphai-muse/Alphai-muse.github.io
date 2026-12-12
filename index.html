@@ -4,97 +4,267 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sarvane — Free, open-source developer tools</title>
-<meta name="description" content="Free open-source tools by Sarvane: legacy system scanning, AI config checks, website security checks, Taiwan utilities, binary analysis, and stock and crypto watchlists. Everything runs locally.">
+<meta name="description" content="Eight free open-source tools by Sarvane: legacy system scanning, AI config checks, website security checks, Taiwan utilities, binary analysis, and stock and crypto watchlists. Everything runs locally.">
 <style>
   :root{
-    --ink:#1a1b1e; --muted:#62666d; --faint:#9aa0a8;
-    --line:#e5e3de; --bg:#faf9f6; --card:#ffffff;
-    --accent:#3d4e6d; --accent-soft:#eef0f4;
-    --radius:14px;
+    --ink:#191a1d; --ink-2:#2c2e33; --muted:#5f646d; --faint:#9aa0a8;
+    --line:#e4e1da; --line-2:#d6d2c8; --bg:#faf9f6; --card:#ffffff;
+    --accent:#3d4e6d; --accent-deep:#2c3a54; --accent-soft:#eceff4;
+    --sec:#9a4a3a; --sec-soft:#f6ebe8;
+    --mkt:#2f6f5e; --mkt-soft:#e7f0ec;
+    --uti:#3d4e6d; --uti-soft:#eceff4;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(25,26,29,.05),0 12px 32px -16px rgba(25,26,29,.18);
+    --shadow-lg:0 2px 4px rgba(25,26,29,.06),0 28px 56px -24px rgba(25,26,29,.30);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    line-height:1.65;-webkit-font-smoothing:antialiased}
+    line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   ::selection{background:var(--accent);color:#fff}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
-  /* header */
-  header{border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.02em;font-size:17px}
-  .mark{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;
-    display:grid;place-items:center;font-size:14px;font-weight:700}
-  nav{display:flex;gap:26px;font-size:14.5px}
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);
+    background:rgba(250,249,246,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.02em;font-size:17px;text-decoration:none}
+  .mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:700;
+    box-shadow:inset 0 -8px 14px rgba(255,255,255,.14)}
+  nav{display:flex;align-items:center;gap:28px;font-size:14.5px}
   nav a{color:var(--muted);text-decoration:none;transition:color .15s}
   nav a:hover{color:var(--ink)}
+  nav a.nav-cta{color:#fff;background:var(--ink);padding:8px 16px;border-radius:999px;font-weight:600;
+    display:inline-flex;align-items:center;gap:7px;transition:background .15s,transform .15s}
+  nav a.nav-cta:hover{background:var(--accent-deep);transform:translateY(-1px)}
+  nav a.nav-cta svg{width:15px;height:15px;fill:currentColor}
 
-  /* hero */
-  .hero{padding:84px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 18px}
-  h1{font-size:clamp(38px,5.4vw,58px);line-height:1.12;letter-spacing:-.02em;margin:0 0 22px;font-weight:750}
-  h1 em{font-style:normal;color:var(--accent)}
-  .lead{font-size:18px;color:var(--muted);margin:0 0 34px;max-width:540px}
-  .principles{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14.5px;color:var(--muted)}
+  /* ---------- hero ---------- */
+  .hero-zone{position:relative;overflow:hidden}
+  .hero-zone::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 320px at 88% -60px, rgba(61,78,109,.13), transparent 70%),
+      radial-gradient(460px 300px at -80px 30%, rgba(154,74,58,.07), transparent 70%)}
+  .hero-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(720px 420px at 70% 0%,#000 0%,transparent 72%);
+            mask-image:radial-gradient(720px 420px at 70% 0%,#000 0%,transparent 72%)}
+  .hero{position:relative;padding:88px 0 64px;display:grid;
+    grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);font-weight:650;margin:0 0 22px;
+    border:1px solid var(--line-2);background:rgba(255,255,255,.7);
+    padding:6px 14px 6px 10px;border-radius:999px}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--mkt);display:block;
+    box-shadow:0 0 0 3px var(--mkt-soft)}
+  h1{font-size:clamp(40px,5.6vw,62px);line-height:1.08;letter-spacing:-.025em;margin:0 0 24px;font-weight:760}
+  h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+  h1 em svg{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:9px}
+  .lead{font-size:18.5px;color:var(--muted);margin:0 0 36px;max-width:540px;line-height:1.7}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;
+    padding:13px 24px;border-radius:999px;text-decoration:none;transition:all .16s}
+  .btn-solid{background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+  .btn-solid:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+  .btn-ghost:hover{border-color:var(--faint);background:#fff;transform:translateY(-1px)}
+  .btn svg{width:16px;height:16px;fill:currentColor}
+  .principles{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14.5px;color:var(--muted)}
   .principles span{display:flex;align-items:center;gap:8px}
-  .principles i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+  .principles svg{width:15px;height:15px;stroke:var(--mkt);fill:none;stroke-width:2.4;
+    stroke-linecap:round;stroke-linejoin:round}
 
   /* terminal */
-  .term{background:#17181c;border-radius:var(--radius);padding:22px 24px;color:#d7dae0;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.9;
-    box-shadow:0 24px 48px -24px rgba(26,27,30,.35)}
-  .term .dots{display:flex;gap:7px;margin-bottom:16px}
-  .term .dots i{width:11px;height:11px;border-radius:50%;background:#33363e;display:block}
-  .term .p{color:#8b93a5}
+  .term-wrap{position:relative}
+  .term-wrap::before{content:"";position:absolute;inset:24px -14px -14px 24px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(61,78,109,.16),rgba(154,74,58,.10));z-index:0}
+  .term{position:relative;z-index:1;background:#16171b;border:1px solid #26282f;border-radius:var(--radius);
+    padding:0 0 20px;color:#d7dae0;overflow:hidden;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.95;
+    box-shadow:var(--shadow-lg)}
+  .term-bar{display:flex;align-items:center;gap:14px;padding:13px 18px;
+    border-bottom:1px solid #26282f;background:#1b1c21}
+  .term .dots{display:flex;gap:7px}
+  .term .dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .term .dots i:nth-child(1){background:#c96a5a}
+  .term .dots i:nth-child(2){background:#c9a45a}
+  .term .dots i:nth-child(3){background:#7ba37a}
+  .term-title{font-size:12px;color:#7d828f;letter-spacing:.04em}
+  .term-body{padding:18px 22px 2px;min-height:196px}
+  .term .p{color:#93a5c4}
   .term .ok{color:#a8c3a0}
+  .term .warn{color:#d8b48a}
   .term .dim{color:#6d7280}
+  .term .out{white-space:pre-wrap;word-break:break-word}
+  .cursor{display:inline-block;width:8px;height:16px;background:#d7dae0;vertical-align:-3px;
+    margin-left:2px;animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .term-foot{padding:12px 22px 0;border-top:1px dashed #26282f;margin:14px 0 0;
+    font-size:12px;color:#6d7280;display:flex;gap:18px;flex-wrap:wrap}
+  .term-foot b{color:#a8c3a0;font-weight:600}
 
-  /* filter */
-  .tools{padding:56px 0 20px}
-  .tools-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:26px}
-  .tools-head h2{font-size:24px;letter-spacing:-.01em;margin:0}
-  .tools-head p{margin:0;color:var(--muted);font-size:14.5px}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-  .filters button{font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;cursor:pointer;
-    border:1px solid var(--line);background:transparent;color:var(--muted);transition:all .15s}
-  .filters button:hover{border-color:var(--faint);color:var(--ink)}
+  /* ---------- stats ---------- */
+  .stats{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:#fff}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:30px 28px;text-align:left}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat .n{font-size:36px;font-weight:760;letter-spacing:-.02em;line-height:1.1;display:block}
+  .stat .n small{font-size:19px;font-weight:650;color:var(--faint)}
+  .stat .l{font-size:13.5px;color:var(--muted);letter-spacing:.02em}
+
+  /* ---------- sections ---------- */
+  section.block{padding:76px 0 8px}
+  .sec-head{max-width:640px;margin-bottom:40px}
+  .sec-eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:650;margin:0 0 12px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,38px);letter-spacing:-.02em;line-height:1.18;margin:0 0 14px;font-weight:740}
+  .sec-head p{color:var(--muted);font-size:16.5px;margin:0}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    position:relative;transition:transform .18s,box-shadow .18s}
+  .step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .step .step-n{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--faint);
+    letter-spacing:.1em;display:block;margin-bottom:16px}
+  .step .step-ic{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);
+    display:grid;place-items:center;margin-bottom:16px}
+  .step .step-ic svg{width:21px;height:21px;stroke:var(--accent);fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .step h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  .step code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--bg);
+    border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink-2)}
+
+  /* ---------- tools ---------- */
+  .tools-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:18px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 30px}
+  .filters button{font:inherit;font-size:14px;padding:8px 17px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line-2);background:#fff;color:var(--muted);transition:all .15s;
+    display:inline-flex;align-items:center;gap:7px}
+  .filters button .cnt{font-size:12px;background:var(--bg);border:1px solid var(--line);
+    border-radius:999px;padding:0 7px;line-height:1.7;color:var(--faint)}
+  .filters button:hover{border-color:var(--faint);color:var(--ink);transform:translateY(-1px)}
   .filters button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filters button.active .cnt{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
 
-  /* cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:26px 26px 22px;display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    padding:26px;display:flex;flex-direction:column;position:relative;overflow:hidden;
     transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-  .card:hover{transform:translateY(-3px);border-color:#cfccc4;
-    box-shadow:0 16px 32px -20px rgba(26,27,30,.25)}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--cat-c,var(--accent));opacity:0;transition:opacity .18s}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:var(--shadow-lg)}
+  .card:hover::before{opacity:1}
   .card[hidden]{display:none}
-  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--faint)}
-  .cat{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
-    background:var(--accent-soft);border-radius:999px;padding:3px 10px;font-weight:600}
-  .card h3{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;margin:0 0 9px;letter-spacing:-.01em}
-  .card p{color:var(--muted);font-size:15px;margin:0 0 22px;flex:1}
-  .meta{display:flex;align-items:center;justify-content:space-between}
+  .card[data-cat="security"]{--cat-c:var(--sec);--cat-soft:var(--sec-soft)}
+  .card[data-cat="markets"]{--cat-c:var(--mkt);--cat-soft:var(--mkt-soft)}
+  .card[data-cat="utilities"]{--cat-c:var(--uti);--cat-soft:var(--uti-soft)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+  .icon{width:48px;height:48px;border-radius:13px;background:var(--cat-soft);
+    display:grid;place-items:center;transition:transform .18s}
+  .card:hover .icon{transform:scale(1.06) rotate(-2deg)}
+  .icon svg{width:24px;height:24px;stroke:var(--cat-c);fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .cat{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--cat-c);
+    background:var(--cat-soft);border-radius:999px;padding:4px 11px;font-weight:650}
+  .card h3{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;
+    margin:0 0 9px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--cat-c)}
+  .ver{font-size:11.5px;color:var(--faint);border:1px solid var(--line);
+    border-radius:999px;padding:1px 8px;font-weight:500}
+  .card .desc{color:var(--muted);font-size:15px;margin:0 0 18px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+  .tags span{font-size:12px;color:var(--muted);background:var(--bg);
+    border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+  .install{display:flex;align-items:stretch;background:#16171b;border-radius:10px;overflow:hidden;
+    margin-bottom:20px}
+  .install code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;
+    font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#c9cedb;
+    padding:11px 14px;line-height:1.5}
+  .install code::-webkit-scrollbar{display:none}
+  .install code .p{color:#93a5c4}
+  .copy{flex:none;border:0;border-left:1px solid #26282f;background:#1e1f25;color:#aeb4c2;
+    font:inherit;font-size:12.5px;font-weight:600;padding:0 15px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s}
+  .copy:hover{background:#26282f;color:#fff}
+  .copy svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .copy.done{color:#a8c3a0}
+  .meta{display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line);padding-top:16px}
   .lang{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted)}
   .lang i{width:9px;height:9px;border-radius:50%;display:block}
   .py{background:#4b7ca8}.node{background:#6a9a5b}.cpp{background:#8a6d9e}
-  .go{font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
-  .go .arr{transition:transform .18s ease;display:inline-block}
-  .card:hover .arr{transform:translateX(4px)}
+  .go{font-size:14.5px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .go .arr{transition:transform .18s;display:inline-block}
+  .go:hover{color:var(--cat-c)}
+  .card:hover .go .arr{transform:translateX(4px)}
 
-  footer{border-top:1px solid var(--line);margin-top:72px}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
-    padding:28px 0 44px;color:var(--muted);font-size:14px}
-  .foot a{color:var(--muted);text-decoration:none}
-  .foot a:hover{color:var(--ink);text-decoration:underline}
+  /* ---------- principles band ---------- */
+  .band{margin-top:88px;background:var(--ink);color:#e8e9ec;position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(640px 300px at 85% -80px,rgba(147,165,196,.22),transparent 70%),
+               radial-gradient(480px 260px at -60px 110%,rgba(168,195,160,.12),transparent 70%)}
+  .band-in{position:relative;padding:72px 0}
+  .band .sec-eyebrow{color:#93a5c4}
+  .band h2{font-size:clamp(28px,3.6vw,38px);letter-spacing:-.02em;margin:0 0 16px;font-weight:740;color:#fff}
+  .band .band-lead{color:#a7abb6;font-size:16.5px;max-width:600px;margin:0 0 48px}
+  .band-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .band-card{border:1px solid #2b2d34;border-radius:var(--radius);padding:28px;
+    background:rgba(255,255,255,.03);transition:background .18s,transform .18s}
+  .band-card:hover{background:rgba(255,255,255,.055);transform:translateY(-3px)}
+  .band-card .icon{background:rgba(147,165,196,.14);margin-bottom:18px}
+  .band-card .icon svg{stroke:#b9c6de}
+  .band-card h3{margin:0 0 9px;font-size:17.5px;color:#fff}
+  .band-card p{margin:0;color:#a7abb6;font-size:15px}
 
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr;padding:56px 0 10px;gap:40px}
-    nav{display:none}
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#a7abb6;border-top:1px solid #2b2d34}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:56px 0 44px}
+  .foot-brand .brand{color:#fff;margin-bottom:14px}
+  .foot-brand p{margin:0;font-size:14.5px;max-width:300px;line-height:1.7}
+  .foot-col h4{margin:4px 0 16px;font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:#7d828f;font-weight:650}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+  .foot-col a{text-decoration:none;transition:color .15s}
+  .foot-col a:hover{color:#fff}
+  .foot-base{border-top:1px solid #2b2d34;padding:24px 0 36px;display:flex;
+    justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:#7d828f}
+  .foot-base a{color:#a7abb6;text-decoration:none}
+  .foot-base a:hover{color:#fff}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding:60px 0 48px;gap:48px}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:0}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:0}
+    .steps,.band-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    nav a:not(.nav-cta){display:none}
+    .wrap{padding:0 20px}
+    .grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .term-body{min-height:220px}
   }
   @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;scroll-behavior:auto!important}
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
   }
 </style>
 </head>
@@ -102,119 +272,289 @@
 
 <header>
   <div class="wrap bar">
-    <div class="brand"><span class="mark">S</span>Sarvane</div>
+    <a class="brand" href="#"><span class="mark">S</span>Sarvane</a>
     <nav>
       <a href="#tools">Tools</a>
-      <a href="https://github.com/Alphai-muse">GitHub</a>
+      <a href="#how">How it works</a>
+      <a href="#principles">Principles</a>
+      <a class="nav-cta" href="https://github.com/Alphai-muse">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Open source · Local-first</p>
-      <h1>Small tools that run <em>on your machine</em>, not someone else's cloud.</h1>
-      <p class="lead">Eight focused command-line tools for real problems — legacy systems, AI configs, website checks, Taiwan formats, binaries, and market watchlists. Nothing gets uploaded.</p>
-      <div class="principles">
-        <span><i></i>Runs locally</span>
-        <span><i></i>Zero dependencies</span>
-        <span><i></i>MIT licensed</span>
-        <span><i></i>Free</span>
+<div class="hero-zone">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><i></i>Open source · Local-first</p>
+        <h1>Small tools that run <em>on your machine<svg viewBox="0 0 200 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 2, 140 2, 198 6" stroke="#9a4a3a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg></em>, not someone else's cloud.</h1>
+        <p class="lead">Eight focused command-line tools for real problems — legacy systems, AI configs, website checks, Taiwan formats, binaries, and market watchlists. Clone one, run it, read the report. Nothing gets uploaded.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#tools">Browse the tools
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5 2.5 7l1.4-1.4L8 9.7l4.1-4.1L13.5 7z"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/Alphai-muse">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            github.com/Alphai-muse</a>
+        </div>
+        <div class="principles">
+          <span><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg>Runs locally</span>
+          <span><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg>Zero dependencies</span>
+          <span><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg>MIT licensed</span>
+          <span><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg>Free</span>
+        </div>
       </div>
+
+      <div class="term-wrap">
+        <div class="term" aria-label="Example terminal output">
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">sarvane — zsh</span>
+          </div>
+          <div class="term-body" id="termBody">
+            <div><span class="p">$</span> python3 reclaim_lite.py ./legacy-app --md report.md</div>
+            <div class="out dim">scanning 1,284 files…</div>
+            <div class="out"><span class="warn">▲ 3 high</span> · 7 medium · report.md written</div>
+            <div><span class="p">$</span> python3 crypto_watch.py BTC ETH</div>
+            <div class="out dim">BTC 47,881.24 (+1.96%) · ETH 1,463.35 (+1.22%)</div>
+            <div><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></div>
+          </div>
+          <div class="term-foot">
+            <span><b>0</b> uploads</span>
+            <span><b>0</b> accounts</span>
+            <span><b>0</b> dependencies</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><span class="n"><span data-count="8">8</span></span><span class="l">open-source tools</span></div>
+      <div class="stat"><span class="n"><span data-count="3">3</span></span><span class="l">languages — Python, Node.js, C++</span></div>
+      <div class="stat"><span class="n">MIT</span><span class="l">license on every tool</span></div>
+      <div class="stat"><span class="n"><span data-count="100">100</span><small>%</small></span><span class="l">local-first, nothing uploaded</span></div>
     </div>
-    <div class="term" aria-hidden="true">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <div><span class="p">$</span> python3 reclaim_lite.py scan ./legacy-app</div>
-      <div><span class="dim">scanning 1,284 files…</span></div>
-      <div><span class="ok">✓</span> report written · 3 high, 7 medium</div>
-      <div><span class="p">$</span> python3 crypto_watch.py BTC ETH</div>
-      <div><span class="dim">BTC 47,881.24 (+1.96%) · ETH 1,463.35 (+1.22%)</span></div>
-      <div><span class="p">$</span> <span class="dim">no uploads. no accounts. just answers.</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="block" id="how">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">How it works</p>
+      <h2>Clone it. Run it. Read the answer.</h2>
+      <p>No installers, no sign-ups, no telemetry. Every tool is a single file you can read before you run it.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-n">STEP 01</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+        <h3>Clone from GitHub</h3>
+        <p>One <code>git clone</code> per tool. The whole source is right there — audit it first if you like.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-n">STEP 02</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></div>
+        <h3>Run it locally</h3>
+        <p>Standard library only — Python, Node.js or a C++ compiler is all you need. Your files never leave the machine.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-n">STEP 03</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v4h4M8.5 12h7M8.5 16h5"/></svg></div>
+        <h3>Read a plain report</h3>
+        <p>Findings with evidence, severity and next steps — in your terminal, Markdown or JSON, ready for CI.</p>
+      </div>
     </div>
   </section>
 
-  <section class="tools" id="tools">
+  <section class="block" id="tools">
     <div class="tools-head">
-      <h2>The tools</h2>
-      <p>Eight tools, one idea: your data stays with you.</p>
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <p class="sec-eyebrow">The tools</p>
+        <h2>Eight tools, one idea.</h2>
+        <p>Your data stays with you. Pick a category, copy the clone command, and you're running in under a minute.</p>
+      </div>
     </div>
 
     <div class="filters" role="group" aria-label="Filter tools by category">
-      <button class="active" data-filter="all">All</button>
-      <button data-filter="security">Security</button>
-      <button data-filter="markets">Markets</button>
-      <button data-filter="utilities">Utilities</button>
+      <button class="active" data-filter="all">All <span class="cnt">8</span></button>
+      <button data-filter="security">Security <span class="cnt">4</span></button>
+      <button data-filter="markets">Markets <span class="cnt">2</span></button>
+      <button data-filter="utilities">Utilities <span class="cnt">2</span></button>
     </div>
 
     <div class="grid">
-      <a class="card" data-cat="security" href="https://github.com/Alphai-muse/reclaim-lite">
-        <div class="card-top"><span class="num">01</span><span class="cat">Security</span></div>
-        <h3>reclaim-lite</h3>
-        <p>Scans legacy projects for risk — hardcoded secrets, outdated technology, missing tests and backups — with evidence and confidence levels.</p>
-        <div class="meta"><span class="lang"><i class="py"></i>Python</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="security">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5Z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/><circle cx="17.5" cy="17.5" r="3.2"/><path d="m20 20 1.8 1.8"/></svg></span>
+          <span class="cat">Security</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/reclaim-lite">reclaim-lite</a><span class="ver">v0.2.0</span></h3>
+        <p class="desc">Scans legacy projects for risk — hardcoded secrets, outdated technology, missing tests and backups — with evidence and confidence levels.</p>
+        <div class="tags"><span>legacy systems</span><span>secrets</span><span>risk report</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/reclaim-lite.git</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/reclaim-lite.git" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="py"></i>Python</span><a class="go" href="https://github.com/Alphai-muse/reclaim-lite">GitHub <span class="arr">→</span></a></div>
+      </article>
 
-      <a class="card" data-cat="security" href="https://github.com/Alphai-muse/agent-repo-guard">
-        <div class="card-top"><span class="num">02</span><span class="cat">Security</span></div>
-        <h3>agent-repo-guard</h3>
-        <p>Checks AGENTS.md, MCP and permission settings for malicious instructions before an AI tool opens your project.</p>
-        <div class="meta"><span class="lang"><i class="py"></i>Python</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="security">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.6 7 9.3 4.1-1.7 7-4.9 7-9.3V5.8Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></span>
+          <span class="cat">Security</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/agent-repo-guard">agent-repo-guard</a><span class="ver">v0.2.0</span></h3>
+        <p class="desc">Checks AGENTS.md, MCP and permission settings for malicious instructions before an AI tool opens your project.</p>
+        <div class="tags"><span>AI agents</span><span>MCP</span><span>prompt injection</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/agent-repo-guard.git</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/agent-repo-guard.git" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="py"></i>Python</span><a class="go" href="https://github.com/Alphai-muse/agent-repo-guard">GitHub <span class="arr">→</span></a></div>
+      </article>
 
-      <a class="card" data-cat="utilities" href="https://github.com/Alphai-muse/tw-dev-tools">
-        <div class="card-top"><span class="num">03</span><span class="cat">Utilities</span></div>
-        <h3>tw-dev-tools</h3>
-        <p>Taiwan developer utilities: business ID validation, ROC date conversion, mobile barcode and national ID format checks.</p>
-        <div class="meta"><span class="lang"><i class="py"></i>Python</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="utilities">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.6 16.4c.6-1.4 1.6-2.1 2.9-2.1s2.3.7 2.9 2.1M14.5 9.5H18M14.5 13H18"/></svg></span>
+          <span class="cat">Utilities</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/tw-dev-tools">tw-dev-tools</a><span class="ver">v0.2.0</span></h3>
+        <p class="desc">Taiwan developer utilities: business ID validation, ROC date conversion, mobile barcode and national ID format checks.</p>
+        <div class="tags"><span>Taiwan</span><span>validation</span><span>dates</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/tw-dev-tools.git</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/tw-dev-tools.git" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="py"></i>Python</span><a class="go" href="https://github.com/Alphai-muse/tw-dev-tools">GitHub <span class="arr">→</span></a></div>
+      </article>
 
-      <a class="card" data-cat="security" href="https://github.com/Alphai-muse/site-guard">
-        <div class="card-top"><span class="num">04</span><span class="cat">Security</span></div>
-        <h3>site-guard</h3>
-        <p>Pre-launch website check: HTTPS, security headers, cookies and exposed paths, with a score and fix suggestions.</p>
-        <div class="meta"><span class="lang"><i class="py"></i>Python</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="security">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.6 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.6-3.6-9S9.6 5.5 12 3Z"/></svg></span>
+          <span class="cat">Security</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/site-guard">site-guard</a><span class="ver">v0.2.0</span></h3>
+        <p class="desc">Pre-launch website check: HTTPS, security headers, cookies and exposed paths, with a score and fix suggestions.</p>
+        <div class="tags"><span>HTTPS</span><span>headers</span><span>CSP</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/site-guard.git</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/site-guard.git" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="py"></i>Python</span><a class="go" href="https://github.com/Alphai-muse/site-guard">GitHub <span class="arr">→</span></a></div>
+      </article>
 
-      <a class="card" data-cat="security" href="https://github.com/Alphai-muse/env-guard">
-        <div class="card-top"><span class="num">05</span><span class="cat">Security</span></div>
-        <h3>env-guard</h3>
-        <p>Checks .env sync, git tracking and secrets leaked into example files. Zero-dependency Node.js CLI.</p>
-        <div class="meta"><span class="lang"><i class="node"></i>Node.js</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="security">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7.5l3 3M13.8 10.2l2.4 2.4"/></svg></span>
+          <span class="cat">Security</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/env-guard">env-guard</a><span class="ver">v0.1.0</span></h3>
+        <p class="desc">Checks .env sync, git tracking and secrets leaked into example files. Zero-dependency Node.js CLI.</p>
+        <div class="tags"><span>dotenv</span><span>git</span><span>secrets</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/env-guard.git</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/env-guard.git" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="node"></i>Node.js</span><a class="go" href="https://github.com/Alphai-muse/env-guard">GitHub <span class="arr">→</span></a></div>
+      </article>
 
-      <a class="card" data-cat="utilities" href="https://github.com/Alphai-muse/bin-triage">
-        <div class="card-top"><span class="num">06</span><span class="cat">Utilities</span></div>
-        <h3>bin-triage</h3>
-        <p>Binary file triage in C++: format detection, entropy, PE and ELF headers, strings and packer hints.</p>
-        <div class="meta"><span class="lang"><i class="cpp"></i>C++</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="utilities">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/><circle cx="12" cy="12" r="1.6"/></svg></span>
+          <span class="cat">Utilities</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/bin-triage">bin-triage</a><span class="ver">v0.1.0</span></h3>
+        <p class="desc">Binary file triage in C++: format detection, entropy, PE and ELF headers, strings and packer hints.</p>
+        <div class="tags"><span>PE / ELF</span><span>entropy</span><span>forensics</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/bin-triage.git &amp;&amp; cd bin-triage &amp;&amp; make</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/bin-triage.git && cd bin-triage && make" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="cpp"></i>C++</span><a class="go" href="https://github.com/Alphai-muse/bin-triage">GitHub <span class="arr">→</span></a></div>
+      </article>
 
-      <a class="card" data-cat="markets" href="https://github.com/Alphai-muse/tw-stock-watch">
-        <div class="card-top"><span class="num">07</span><span class="cat">Markets</span></div>
-        <h3>tw-stock-watch</h3>
-        <p>Taiwan stock watchlist daily report from official TWSE and TPEx open data, with your own price alerts.</p>
-        <div class="meta"><span class="lang"><i class="py"></i>Python</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="markets">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="m7.5 15 3.8-4.2 3 2.4 4.7-5.7"/><path d="M15.6 7.4h3.6v3.6"/></svg></span>
+          <span class="cat">Markets</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/tw-stock-watch">tw-stock-watch</a><span class="ver">v0.1.0</span></h3>
+        <p class="desc">Taiwan stock watchlist daily report from official TWSE and TPEx open data, with your own price alerts. No investment advice.</p>
+        <div class="tags"><span>TWSE / TPEx</span><span>watchlist</span><span>alerts</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/tw-stock-watch.git</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/tw-stock-watch.git" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="py"></i>Python</span><a class="go" href="https://github.com/Alphai-muse/tw-stock-watch">GitHub <span class="arr">→</span></a></div>
+      </article>
 
-      <a class="card" data-cat="markets" href="https://github.com/Alphai-muse/crypto-watch">
-        <div class="card-top"><span class="num">08</span><span class="cat">Markets</span></div>
-        <h3>crypto-watch</h3>
-        <p>Crypto watchlist daily report from Binance public market data, with your own price alerts.</p>
-        <div class="meta"><span class="lang"><i class="py"></i>Python</span><span class="go">GitHub <span class="arr">→</span></span></div>
-      </a>
+      <article class="card reveal" data-cat="markets">
+        <div class="card-top">
+          <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-.9-1.7-1.3-3-1.3-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.5-3.2-1.5"/></svg></span>
+          <span class="cat">Markets</span>
+        </div>
+        <h3><a href="https://github.com/Alphai-muse/crypto-watch">crypto-watch</a><span class="ver">v0.1.0</span></h3>
+        <p class="desc">Crypto watchlist daily report from Binance public market data, with your own price alerts. No investment advice.</p>
+        <div class="tags"><span>Binance</span><span>watchlist</span><span>alerts</span></div>
+        <div class="install"><code><span class="p">$</span> git clone https://github.com/Alphai-muse/crypto-watch.git</code><button class="copy" data-copy="git clone https://github.com/Alphai-muse/crypto-watch.git" aria-label="Copy install command"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+        <div class="meta"><span class="lang"><i class="py"></i>Python</span><a class="go" href="https://github.com/Alphai-muse/crypto-watch">GitHub <span class="arr">→</span></a></div>
+      </article>
     </div>
   </section>
 </main>
 
+<section class="band" id="principles">
+  <div class="wrap band-in">
+    <p class="sec-eyebrow">Principles</p>
+    <h2>Built to be trusted, not to be marketed.</h2>
+    <p class="band-lead">Every Sarvane tool follows the same rules. If a tool can't be honest about what it does, it doesn't ship.</p>
+    <div class="band-grid">
+      <div class="band-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 20h19M12 16v4"/></svg></span>
+        <h3>Local-first, always</h3>
+        <p>Scans and reports happen on your machine. Source code, secrets and watchlists are never uploaded anywhere.</p>
+      </div>
+      <div class="band-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg></span>
+        <h3>Readable source</h3>
+        <p>Single-file tools, standard library only. You can read the entire program before you run it — that's the point.</p>
+      </div>
+      <div class="band-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <h3>Honest limits</h3>
+        <p>Each README states what the tool does not do. Market tools show public data only — never investment advice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <div class="wrap foot">
-    <span>Sarvane — practical local-first developer tools.</span>
-    <a href="https://github.com/Alphai-muse">github.com/Alphai-muse</a>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#"><span class="mark">S</span>Sarvane</a>
+        <p>Practical local-first developer tools. Free, open source, and honest about their limits.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Security</h4>
+        <ul>
+          <li><a href="https://github.com/Alphai-muse/reclaim-lite">reclaim-lite</a></li>
+          <li><a href="https://github.com/Alphai-muse/agent-repo-guard">agent-repo-guard</a></li>
+          <li><a href="https://github.com/Alphai-muse/site-guard">site-guard</a></li>
+          <li><a href="https://github.com/Alphai-muse/env-guard">env-guard</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Markets</h4>
+        <ul>
+          <li><a href="https://github.com/Alphai-muse/tw-stock-watch">tw-stock-watch</a></li>
+          <li><a href="https://github.com/Alphai-muse/crypto-watch">crypto-watch</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Utilities</h4>
+        <ul>
+          <li><a href="https://github.com/Alphai-muse/tw-dev-tools">tw-dev-tools</a></li>
+          <li><a href="https://github.com/Alphai-muse/bin-triage">bin-triage</a></li>
+          <li><a href="https://github.com/Alphai-muse">All repositories →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Sarvane · MIT licensed</span>
+      <span>Runs locally · No uploads · <a href="https://github.com/Alphai-muse">github.com/Alphai-muse</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* category filter */
   document.querySelectorAll('.filters button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.querySelectorAll('.filters button').forEach(function (b) { b.classList.remove('active'); });
@@ -225,6 +565,100 @@
       });
     });
   });
+
+  /* copy install command */
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      function done() {
+        var old = btn.innerHTML;
+        btn.classList.add('done');
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.classList.remove('done'); btn.innerHTML = old; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* count-up stats */
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var target = parseInt(el.dataset.count, 10);
+    if (reduced) { el.textContent = target; return; }
+    var start = null;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 900, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(tick);
+  });
+
+  /* terminal typing loop */
+  var body = document.getElementById('termBody');
+  if (!body || reduced) return;
+  var scenes = [
+    { cmd: 'python3 reclaim_lite.py ./legacy-app --md report.md',
+      out: ['<span class="dim">scanning 1,284 files…</span>',
+            '<span class="warn">▲ 3 high</span> · 7 medium · report.md written'] },
+    { cmd: 'python3 guard.py ./some-repo',
+      out: ['<span class="warn">▲ AGENTS.md asks to read ~/.ssh</span>',
+            '<span class="dim">2 critical · 1 high · details in report</span>'] },
+    { cmd: 'python3 crypto_watch.py BTC ETH',
+      out: ['<span class="dim">BTC 47,881.24 (+1.96%) · ETH 1,463.35 (+1.22%)</span>',
+            '<span class="ok">✓</span> <span class="dim">watchlist saved locally</span>'] },
+    { cmd: 'python3 site_guard.py https://your-site.example',
+      out: ['<span class="dim">score 82/100 · missing CSP · cookie flags ok</span>',
+            '<span class="ok">✓</span> <span class="dim">fix suggestions written</span>'] }
+  ];
+  var scene = 0;
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function render(cmdText, outs, cursor) {
+    var html = '<div><span class="p">$</span> ' + esc(cmdText) +
+      (cursor ? '<span class="cursor" aria-hidden="true"></span>' : '') + '</div>';
+    outs.forEach(function (o) { html += '<div class="out">' + o + '</div>'; });
+    body.innerHTML = html;
+  }
+  function play() {
+    var s = scenes[scene % scenes.length]; scene++;
+    var i = 0;
+    (function type() {
+      render(s.cmd.slice(0, i), [], true);
+      if (i++ <= s.cmd.length) { setTimeout(type, 26 + Math.random() * 34); return; }
+      setTimeout(function () {
+        render(s.cmd, [s.out[0]], false);
+        setTimeout(function () {
+          render(s.cmd, s.out, false);
+          setTimeout(play, 2600);
+        }, 420);
+      }, 380);
+    })();
+  }
+  setTimeout(play, 900);
+})();
 </script>
 <script data-goatcounter="https://alphai-muse.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
