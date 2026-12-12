@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sarvane — 免費開源開發工具</title>
-<meta name="description" content="Sarvane 的免費開源工具：舊系統掃描、AI 設定檔檢查、台灣開發工具、網站健檢、環境變數檢查與二進位分析，全部在本機執行。">
+<title>Sarvane — Free, open-source developer tools</title>
+<meta name="description" content="Free open-source tools by Sarvane: legacy system scanning, AI config checks, website security checks, Taiwan utilities, binary analysis, and stock and crypto watchlists. Everything runs locally.">
 <style>
   :root{--ink:#17181a;--muted:#5c6066;--line:#e3e4e6;--bg:#f7f7f5;--card:#fff}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
   main{max-width:960px;margin:0 auto;padding:64px 24px 80px}
   .brand{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   h1{font-size:clamp(32px,6vw,52px);line-height:1.25;margin:18px 0 16px;font-weight:700}
@@ -28,44 +28,56 @@
 <body>
 <main>
   <div class="brand">Sarvane</div>
-  <h1>免費開源開發工具，<br>在本機執行。</h1>
-  <p class="lead">六個專注於實際問題的命令列工具：掃描舊系統、檢查 AI 設定與環境變數、驗證網站安全標頭、處理台灣格式資料、分析二進位檔案。程式碼不上傳，全部 MIT 授權。</p>
+  <h1>Free, open-source tools<br>that run on your machine.</h1>
+  <p class="lead">Eight focused command-line tools for real problems: scanning legacy systems, checking AI configs and environment files, verifying website security headers, handling Taiwan-specific formats, analyzing binaries, and tracking stock and crypto watchlists. Nothing gets uploaded. All MIT licensed.</p>
 
   <div class="grid">
     <section class="card">
       <h2>reclaim-lite</h2>
-      <p>掃描舊專案的風險：寫死的祕密、過時技術痕跡、缺少測試與備份，附證據位置與信心程度。</p>
+      <p>Scans legacy projects for risk: hardcoded secrets, outdated technology traces, missing tests and backups — with evidence locations and confidence levels.</p>
       <div class="meta"><span class="lang">Python</span><a href="https://github.com/Alphai-muse/reclaim-lite">GitHub →</a></div>
     </section>
 
     <section class="card">
       <h2>agent-repo-guard</h2>
-      <p>在 AI 工具開啟專案之前，檢查 AGENTS.md、MCP 與權限設定中是否藏有惡意指令或過寬權限。</p>
+      <p>Checks AGENTS.md, MCP and permission settings for malicious instructions or overly broad permissions before an AI tool opens your project.</p>
       <div class="meta"><span class="lang">Python</span><a href="https://github.com/Alphai-muse/agent-repo-guard">GitHub →</a></div>
     </section>
 
     <section class="card">
       <h2>tw-dev-tools</h2>
-      <p>台灣開發者工具：統一編號驗證、民國年與西元互轉、手機條碼與身分證格式檢查。</p>
+      <p>Taiwan developer utilities: business ID validation, ROC and Gregorian date conversion, mobile barcode and national ID format checks.</p>
       <div class="meta"><span class="lang">Python</span><a href="https://github.com/Alphai-muse/tw-dev-tools">GitHub →</a></div>
     </section>
 
     <section class="card">
       <h2>site-guard</h2>
-      <p>網站上線前健檢：HTTPS、安全標頭、Cookie 設定與常見外洩路徑，輸出分數與修法建議。</p>
+      <p>Pre-launch website check: HTTPS, security headers, cookie settings and commonly exposed paths, with a score and fix suggestions.</p>
       <div class="meta"><span class="lang">Python</span><a href="https://github.com/Alphai-muse/site-guard">GitHub →</a></div>
     </section>
 
     <section class="card">
       <h2>env-guard</h2>
-      <p>檢查 .env 與範例檔是否同步、是否被 git 追蹤，以及範例檔是否誤放真實祕密。</p>
+      <p>Checks whether .env and its example file are in sync, whether .env is tracked by git, and whether real secrets leaked into the example.</p>
       <div class="meta"><span class="lang">Node.js</span><a href="https://github.com/Alphai-muse/env-guard">GitHub →</a></div>
     </section>
 
     <section class="card">
       <h2>bin-triage</h2>
-      <p>二進位檔案初步分析：格式辨識、entropy、PE／ELF 標頭、字串萃取與加殼跡象提示。</p>
+      <p>Binary file triage: format detection, entropy, PE and ELF headers, string extraction and packer hints.</p>
       <div class="meta"><span class="lang">C++</span><a href="https://github.com/Alphai-muse/bin-triage">GitHub →</a></div>
+    </section>
+
+    <section class="card">
+      <h2>tw-stock-watch</h2>
+      <p>Taiwan stock watchlist daily report from official TWSE and TPEx open data, with your own price alerts. No investment advice.</p>
+      <div class="meta"><span class="lang">Python</span><a href="https://github.com/Alphai-muse/tw-stock-watch">GitHub →</a></div>
+    </section>
+
+    <section class="card">
+      <h2>crypto-watch</h2>
+      <p>Crypto watchlist daily report from Binance public market data, with your own price alerts. No investment advice.</p>
+      <div class="meta"><span class="lang">Python</span><a href="https://github.com/Alphai-muse/crypto-watch">GitHub →</a></div>
     </section>
   </div>
 
