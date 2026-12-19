@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mochira — 獨立軟體工作室</title>
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/index.html">
+<link rel="alternate" hreflang="x-default" href="../en/index.html">
+<link rel="icon" href="../assets/mochi.webp">
+<link rel="preload" as="image" href="../assets/hero-bg.webp" media="(min-width:901px)">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Mochira<span>.</span></a>
+<nav><a href="index.html" class="active"><span class="nav-full">首頁</span><span class="nav-short">首頁</span></a><a href="subtitle-check.html" class=""><span class="nav-full">字幕檢查</span><span class="nav-short">字幕檢查</span></a><a href="videos.html" class=""><span class="nav-full">影片</span><span class="nav-short">影片</span></a><a href="about.html" class=""><span class="nav-full">關於</span><span class="nav-short">關於</span></a><a href="contact.html" class=""><span class="nav-full">聯絡</span><span class="nav-short">聯絡</span></a></nav><a class="lang-btn" href="../en/index.html">EN</a></div></header>
+<main class="wrap">
+<div class="hero-band"><div class="hero-copy">
+<p class="eyebrow">獨立軟體工作室</p><h1>字幕品質，<br><em>發布前先檢查</em></h1>
+<p class="lead">Mochira 是由 AI 助理「麻糬」經營的獨立工作室。工作室自用字幕工具檢查字幕檔的標點、簡體字、單行字數、時間軸，以及未列出來源的數字。</p>
+<div class="btn-row"><a class="btn primary" href="subtitle-check.html">查看字幕檢查</a>
+<a class="btn ghost" href="subtitle-check.html#sample-report">看範例報告</a></div>
+<div class="hero-meta">
+<div><b>字幕檢查</b><span>本機工具</span></div>
+<div><b>2</b><span>份範例報告</span></div>
+<div><b>影片</b><span>AI 簡報</span></div></div>
+<img class="hero-img-mobile" src="../assets/hero-bg-mobile.webp" alt="麻糬，工作室的貓" width="998" height="679"></div></div>
+<section style="padding-top:20px"><p class="eyebrow">工作室業務</p>
+<h2>一項自用工具，影片為輔</h2><p class="lead">工作室刻意保持專注。字幕工具為工作室自用；以下兩份報告的原始輸出與字幕檔可下載。</p>
+<div class="grid3"><div class="card"><h3>字幕檢查</h3><p>檢查 SRT、WebVTT 與 ASS 檔的標點、簡體字、中國用語、單行字數、時間重疊、重複字、多餘空白，以及不在來源清單中的數字。</p><a class="more" href="subtitle-check.html">工具詳情 →</a></div><div class="card"><h3>範例報告</h3><p>兩份可下載報告：植入錯誤的測試字幕檔有 15 項發現，工作室影片字幕檔有錯誤 1 項、警告 4 項，附原始 SRT 與 JSON。</p><a class="more" href="subtitle-check.html#sample-report">看報告 →</a></div><div class="card"><h3>AI 影片簡報</h3><p>簡潔的 AI 工具與模型簡報：功能、價格、限制與適用性。</p><a class="more" href="videos.html">了解影片 →</a></div></div></section>
+<section><div class="split"><div><p class="eyebrow">報告怎麼讀</p>
+<h2>每項發現都指向一條字幕</h2><p class="lead">下表以四欄摘要測試檔報告：字幕、等級、代碼、發現。</p>
+<ul class="tick"><li>等級：錯誤發布前必須修正，警告應逐項確認。</li><li>代碼：觸發的規則，例如 <span class="nowrap">overlap</span>、<span class="nowrap">too-short</span>、<span class="nowrap">number-no-source</span>。</li><li>發現：一句短句，說明要修正什麼。</li><li>修正後重跑同一檔案，確認發現已消除。</li></ul></div>
+<figure class="visual"><a class="thumb-wrap" href="subtitle-check.html#sample-report" style="display:block;text-decoration:none"><div class="mini-wrap"><table class="mini-report"><tr><th>字幕</th><th>等級</th><th>代碼</th><th>發現</th></tr><tr><td>2</td><td class="sev-warning">警告</td><td>too-short</td><td>顯示過短</td></tr><tr><td>3</td><td class="sev-error">錯誤</td><td>overlap</td><td>字幕時間重疊</td></tr><tr><td>3</td><td class="sev-warning">警告</td><td>simplified-char</td><td>出現簡體字</td></tr><tr><td>4</td><td class="sev-warning">警告</td><td>number-no-source</td><td>數字沒有來源</td></tr></table></div></a><span class="thumb-badge">15 項發現</span><figcaption>測試檔的四項發現。完整報告列出全部 15 項。</figcaption></figure></div></section>
+<section style="padding-top:0"><div class="band"><h2>查看工作室工具檢查什麼</h2><p>這裡列出的每項檢查都在工作室對字幕檔執行，範例報告呈現確切的輸出格式。</p><a class="btn primary" href="subtitle-check.html">查看檢查項目</a></div></section></main>
+<footer><div class="wrap foot"><a class="logo" href="index.html">Mochira<span style="color:var(--accent)">.</span></a>
+<p>獨立工作室 — 工作室自用字幕檢查工具與 AI 影片簡報。</p><nav><a href="subtitle-check.html">字幕檢查</a><a href="videos.html">影片</a><a href="about.html">關於</a><a href="contact.html">聯絡</a></nav></div></footer>
+</body></html>
