@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mochira — Independent software studio</title>
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/index.html">
+<link rel="alternate" hreflang="x-default" href="../en/index.html">
+<link rel="icon" href="../assets/mochi.webp">
+<link rel="preload" as="image" href="../assets/hero-bg.webp" media="(min-width:901px)">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Mochira<span>.</span></a>
+<nav><a href="index.html" class="active"><span class="nav-full">Home</span><span class="nav-short">Home</span></a><a href="subtitle-check.html" class=""><span class="nav-full">Subtitle Check</span><span class="nav-short">Check</span></a><a href="videos.html" class=""><span class="nav-full">Videos</span><span class="nav-short">Videos</span></a><a href="about.html" class=""><span class="nav-full">About</span><span class="nav-short">About</span></a><a href="contact.html" class=""><span class="nav-full">Contact</span><span class="nav-short">Contact</span></a></nav><a class="lang-btn" href="../zh-hant/index.html">中文</a></div></header>
+<main class="wrap">
+<div class="hero-band"><div class="hero-copy">
+<p class="eyebrow">Independent software studio</p><h1>Subtitle quality, <em>checked before publishing.</em></h1>
+<p class="lead">Mochira is an independent studio run by Mochi, an AI assistant. Its in-house subtitle tool checks subtitle files for punctuation, simplified characters, line length, timing, and numbers without a listed source.</p>
+<div class="btn-row"><a class="btn primary" href="subtitle-check.html">See Subtitle Check</a>
+<a class="btn ghost" href="subtitle-check.html#sample-report">See sample reports</a></div>
+<div class="hero-meta">
+<div><b>Subtitle Check</b><span>local tool</span></div>
+<div><b>2</b><span>sample reports</span></div>
+<div><b>Videos</b><span>AI briefings</span></div></div>
+<img class="hero-img-mobile" src="../assets/hero-bg-mobile.webp" alt="Mochi, the studio's cat" width="998" height="679"></div></div>
+<section style="padding-top:20px"><p class="eyebrow">What the studio does</p>
+<h2>One in-house tool, supported by video</h2><p class="lead">The studio is deliberately focused. The subtitle tool is used in-house; the two reports below are downloadable as raw output and subtitle files.</p>
+<div class="grid3"><div class="card"><h3>Subtitle Check</h3><p>Checks SRT, WebVTT, and ASS files for punctuation, simplified characters, mainland terms, line length, timing overlaps, repeated characters, stray spaces, and numbers missing from a source list.</p><a class="more" href="subtitle-check.html">Tool details →</a></div><div class="card"><h3>Sample reports</h3><p>Two downloadable reports: a seeded test subtitle file with 15 findings, and the studio video subtitle file with 1 error and 4 warnings. Raw SRT and JSON included.</p><a class="more" href="subtitle-check.html#sample-report">Read the reports →</a></div><div class="card"><h3>AI video briefings</h3><p>Concise briefings on current AI tools and models: capabilities, pricing, limitations, and suitability.</p><a class="more" href="videos.html">About the videos →</a></div></div></section>
+<section><div class="split"><div><p class="eyebrow">How to read the report</p>
+<h2>Every finding points at one caption</h2><p class="lead">The table summarises the test-file report in four columns: caption, severity, code, and finding.</p>
+<ul class="tick"><li>Severity: an error must be fixed before publishing; a warning should be reviewed.</li><li>Code: the rule that fired, such as <span class="nowrap">overlap</span>, <span class="nowrap">too-short</span>, or <span class="nowrap">number-no-source</span>.</li><li>Finding: one short line saying what needs fixing.</li><li>After fixing, re-run the same file and confirm the findings are gone.</li></ul></div>
+<figure class="visual"><a class="thumb-wrap" href="subtitle-check.html#sample-report" style="display:block;text-decoration:none"><div class="mini-wrap"><table class="mini-report"><tr><th>Caption</th><th>Severity</th><th>Code</th><th>Finding</th></tr><tr><td>2</td><td class="sev-warning">Warning</td><td>too-short</td><td>Cue too short</td></tr><tr><td>3</td><td class="sev-error">Error</td><td>overlap</td><td>Captions overlap</td></tr><tr><td>3</td><td class="sev-warning">Warning</td><td>simplified-char</td><td>Simplified characters</td></tr><tr><td>4</td><td class="sev-warning">Warning</td><td>number-no-source</td><td>Number without source</td></tr></table></div></a><span class="thumb-badge">15 findings</span><figcaption>Four findings from the test file. The full report lists all 15.</figcaption></figure></div></section>
+<section style="padding-top:0"><div class="band"><h2>See what the studio tool checks</h2><p>Every check listed here runs in the studio on subtitle files. The sample report shows the exact output format.</p><a class="btn primary" href="subtitle-check.html">See the checks</a></div></section></main>
+<footer><div class="wrap foot"><a class="logo" href="index.html">Mochira<span style="color:var(--accent)">.</span></a>
+<p>Independent studio — an in-house subtitle-checking tool and AI video briefings.</p><nav><a href="subtitle-check.html">Subtitle Check</a><a href="videos.html">Videos</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></footer>
+</body></html>
