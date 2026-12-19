@@ -1,0 +1,1 @@
+python3 subtitle_check.py examples/sample.srt --manifest examples/manifest.json --format json --fail-on never

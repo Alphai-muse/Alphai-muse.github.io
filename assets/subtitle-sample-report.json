@@ -1,0 +1,309 @@
+{
+  "tool": "subtitle-check",
+  "version": "1.2.0",
+  "source": "sample.srt",
+  "summary": {
+    "cues": 7,
+    "issues": 15,
+    "error": 2,
+    "warning": 13,
+    "info": 0,
+    "by_code": {
+      "cps-too-high": 2,
+      "halfwidth-punctuation": 3,
+      "line-too-long": 1,
+      "mainland-term": 2,
+      "number-no-source": 1,
+      "overlap": 1,
+      "repeated-char": 1,
+      "simplified-char": 1,
+      "tiny-gap": 1,
+      "too-short": 1,
+      "whitespace": 1
+    },
+    "score": 15.7,
+    "grade": "F"
+  },
+  "checklist": [
+    {
+      "key": "no-errors",
+      "label_zh": "無錯誤等級問題",
+      "label_en": "No error-level issues",
+      "pass": false
+    },
+    {
+      "key": "timeline",
+      "label_zh": "時間軸無重疊、無效範圍",
+      "label_en": "No overlaps or invalid ranges",
+      "pass": false
+    },
+    {
+      "key": "reading-speed",
+      "label_zh": "閱讀速度（CPS）在上限內",
+      "label_en": "Reading speed (CPS) within limit",
+      "pass": false
+    },
+    {
+      "key": "line-layout",
+      "label_zh": "行數、行長與雙行平衡合格",
+      "label_en": "Line count, length and balance OK",
+      "pass": false
+    },
+    {
+      "key": "punctuation",
+      "label_zh": "標點全形一致",
+      "label_en": "Full-width punctuation consistent",
+      "pass": false
+    },
+    {
+      "key": "language",
+      "label_zh": "無簡體字、中國用語與常見錯別字",
+      "label_en": "No simplified chars, mainland terms or common typos",
+      "pass": false
+    },
+    {
+      "key": "terms",
+      "label_zh": "專有名詞寫法一致",
+      "label_en": "Proper nouns consistent",
+      "pass": true
+    },
+    {
+      "key": "numbers",
+      "label_zh": "數字皆有來源",
+      "label_en": "All numbers sourced",
+      "pass": false
+    }
+  ],
+  "metrics": [
+    {
+      "cue": 1,
+      "start": 1.0,
+      "end": 3.5,
+      "duration": 2.5,
+      "chars": 10,
+      "cps": 4.0,
+      "line_lengths": [
+        10
+      ]
+    },
+    {
+      "cue": 2,
+      "start": 3.55,
+      "end": 4.0,
+      "duration": 0.45,
+      "chars": 12,
+      "cps": 26.67,
+      "line_lengths": [
+        12
+      ]
+    },
+    {
+      "cue": 3,
+      "start": 3.9,
+      "end": 6.5,
+      "duration": 2.6,
+      "chars": 15,
+      "cps": 5.77,
+      "line_lengths": [
+        15
+      ]
+    },
+    {
+      "cue": 4,
+      "start": 7.0,
+      "end": 10.0,
+      "duration": 3.0,
+      "chars": 34,
+      "cps": 11.33,
+      "line_lengths": [
+        17,
+        17
+      ]
+    },
+    {
+      "cue": 5,
+      "start": 10.5,
+      "end": 13.0,
+      "duration": 2.5,
+      "chars": 8,
+      "cps": 3.2,
+      "line_lengths": [
+        8
+      ]
+    },
+    {
+      "cue": 6,
+      "start": 13.5,
+      "end": 16.0,
+      "duration": 2.5,
+      "chars": 9,
+      "cps": 3.6,
+      "line_lengths": [
+        9
+      ]
+    },
+    {
+      "cue": 7,
+      "start": 16.5,
+      "end": 20.0,
+      "duration": 3.5,
+      "chars": 28,
+      "cps": 8.0,
+      "line_lengths": [
+        28
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "cue": 2,
+      "code": "too-short",
+      "severity": "warning",
+      "message_zh": "顯示時間過短（0.45 秒，建議至少 0.8 秒）",
+      "message_en": "Cue too short (0.45s, minimum 0.8s)",
+      "start": 3.55,
+      "end": 4.0,
+      "excerpt": ""
+    },
+    {
+      "cue": 2,
+      "code": "tiny-gap",
+      "severity": "warning",
+      "message_zh": "與上一條間隔過小（50 ms）",
+      "message_en": "Gap to previous cue too small (50 ms)",
+      "start": 3.55,
+      "end": 4.0,
+      "excerpt": ""
+    },
+    {
+      "cue": 2,
+      "code": "cps-too-high",
+      "severity": "error",
+      "message_zh": "閱讀速度過快（12 字 / 0.45 秒 = 26.7 字/秒，上限 9）",
+      "message_en": "Reading speed too high (12 chars / 0.45s = 26.7 CPS, limit 9)",
+      "start": 3.55,
+      "end": 4.0,
+      "excerpt": "這條太短,還有半形標點!"
+    },
+    {
+      "cue": 2,
+      "code": "halfwidth-punctuation",
+      "severity": "warning",
+      "message_zh": "半形標點「,」，建議改為全形「，」",
+      "message_en": "Half-width punctuation ',', use full-width '，'",
+      "start": 3.55,
+      "end": 4.0,
+      "excerpt": "這條太短,還有半形標點!"
+    },
+    {
+      "cue": 2,
+      "code": "halfwidth-punctuation",
+      "severity": "warning",
+      "message_zh": "半形標點「!」，建議改為全形「！」",
+      "message_en": "Half-width punctuation '!', use full-width '！'",
+      "start": 3.55,
+      "end": 4.0,
+      "excerpt": "這條太短,還有半形標點!"
+    },
+    {
+      "cue": 3,
+      "code": "overlap",
+      "severity": "error",
+      "message_zh": "與上一條字幕時間重疊（上一條結束 4.00s）",
+      "message_en": "Overlaps previous cue (previous ends 4.00s)",
+      "start": 3.9,
+      "end": 6.5,
+      "excerpt": ""
+    },
+    {
+      "cue": 3,
+      "code": "halfwidth-punctuation",
+      "severity": "warning",
+      "message_zh": "半形標點「,」，建議改為全形「，」",
+      "message_en": "Half-width punctuation ',', use full-width '，'",
+      "start": 3.9,
+      "end": 6.5,
+      "excerpt": "这条是简体字幕,還有視頻跟軟件"
+    },
+    {
+      "cue": 3,
+      "code": "simplified-char",
+      "severity": "warning",
+      "message_zh": "疑似簡體字：体、简、这",
+      "message_en": "Possible simplified Chinese: 体, 简, 这",
+      "start": 3.9,
+      "end": 6.5,
+      "excerpt": "这条是简体字幕,還有視頻跟軟件"
+    },
+    {
+      "cue": 3,
+      "code": "mainland-term",
+      "severity": "warning",
+      "message_zh": "中國用語「視頻」，台灣建議「影片」",
+      "message_en": "Mainland term '視頻', Taiwan usage '影片'",
+      "start": 3.9,
+      "end": 6.5,
+      "excerpt": "这条是简体字幕,還有視頻跟軟件"
+    },
+    {
+      "cue": 3,
+      "code": "mainland-term",
+      "severity": "warning",
+      "message_zh": "中國用語「軟件」，台灣建議「軟體」",
+      "message_en": "Mainland term '軟件', Taiwan usage '軟體'",
+      "start": 3.9,
+      "end": 6.5,
+      "excerpt": "这条是简体字幕,還有視頻跟軟件"
+    },
+    {
+      "cue": 4,
+      "code": "cps-too-high",
+      "severity": "warning",
+      "message_zh": "閱讀速度過快（34 字 / 3.00 秒 = 11.3 字/秒，上限 9）",
+      "message_en": "Reading speed too high (34 chars / 3.00s = 11.3 CPS, limit 9)",
+      "start": 7.0,
+      "end": 10.0,
+      "excerpt": "完成率是 88%，前一代是 79.2% 另外還有 12345 這個沒來源的數字"
+    },
+    {
+      "cue": 4,
+      "code": "number-no-source",
+      "severity": "warning",
+      "message_zh": "數字「12345」不在來源清單（manifest）中",
+      "message_en": "Number '12345' not in source manifest",
+      "start": 7.0,
+      "end": 10.0,
+      "excerpt": "完成率是 88%，前一代是 79.2% 另外還有 12345 這個沒來源的數字"
+    },
+    {
+      "cue": 5,
+      "code": "whitespace",
+      "severity": "warning",
+      "message_zh": "行首或行尾有多餘空白",
+      "message_en": "Leading or trailing whitespace",
+      "start": 10.5,
+      "end": 13.0,
+      "excerpt": " 這一行前後有空白 "
+    },
+    {
+      "cue": 6,
+      "code": "repeated-char",
+      "severity": "warning",
+      "message_zh": "重複字「啊啊啊啊」",
+      "message_en": "Repeated character '啊啊啊啊'",
+      "start": 13.5,
+      "end": 16.0,
+      "excerpt": "重複字測試啊啊啊啊"
+    },
+    {
+      "cue": 7,
+      "code": "line-too-long",
+      "severity": "warning",
+      "message_zh": "單行過長（28 字，上限 20 字）",
+      "message_en": "Line too long (28 chars, limit 20)",
+      "start": 16.5,
+      "end": 20.0,
+      "excerpt": "這一行的字數明顯超過二十個字的建議上限應該要被標出來才對"
+    }
+  ]
+}
