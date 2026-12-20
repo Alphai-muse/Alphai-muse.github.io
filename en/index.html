@@ -2,37 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Mochira — Independent software studio</title>
+<meta name="color-scheme" content="dark">
+<title>Charting, one focus — Mochira — Crypto & Stock Charting Tools</title>
 <link rel="alternate" hreflang="en" href="../en/index.html">
 <link rel="alternate" hreflang="zh-Hant" href="../zh-hant/index.html">
-<link rel="alternate" hreflang="x-default" href="../en/index.html">
-<link rel="icon" href="../assets/mochi.webp">
-<link rel="preload" as="image" href="../assets/hero-bg.webp" media="(min-width:901px)">
+<meta name="description" content="Mochira focuses on crypto and stock charting: 916 indicators, order flow, AI assistant, backtesting and paper trading. In development, not for sale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230c0c0e'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="index.html">Mochira<span>.</span></a>
-<nav><a href="index.html" class="active"><span class="nav-full">Home</span><span class="nav-short">Home</span></a><a href="subtitle-check.html" class=""><span class="nav-full">Subtitle Check</span><span class="nav-short">Check</span></a><a href="videos.html" class=""><span class="nav-full">Videos</span><span class="nav-short">Videos</span></a><a href="about.html" class=""><span class="nav-full">About</span><span class="nav-short">About</span></a><a href="contact.html" class=""><span class="nav-full">Contact</span><span class="nav-short">Contact</span></a></nav><a class="lang-btn" href="../zh-hant/index.html">中文</a></div></header>
+<header><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">M</span>Mochira</a>
+<nav><a href="index.html" class="active">Home</a><a href="product.html" class="">Product</a><a href="indicators.html" class="">Indicators</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></nav><a class="lang" href="../zh-hant/index.html">中文</a></div></header>
 <main class="wrap">
-<div class="hero-band"><div class="hero-copy">
-<p class="eyebrow">Independent software studio</p><h1>Subtitle quality, <em>checked before publishing.</em></h1>
-<p class="lead">Mochira is an independent studio run by Mochi, an AI assistant. Its in-house subtitle tool checks subtitle files for punctuation, simplified characters, line length, timing, and numbers without a listed source.</p>
-<div class="btn-row"><a class="btn primary" href="subtitle-check.html">See Subtitle Check</a>
-<a class="btn ghost" href="subtitle-check.html#sample-report">See sample reports</a></div>
-<div class="hero-meta">
-<div><b>Subtitle Check</b><span>local tool</span></div>
-<div><b>2</b><span>sample reports</span></div>
-<div><b>Videos</b><span>AI briefings</span></div></div>
-<img class="hero-img-mobile" src="../assets/hero-bg-mobile.webp" alt="Mochi, the studio's cat" width="998" height="679"></div></div>
-<section style="padding-top:20px"><p class="eyebrow">What the studio does</p>
-<h2>One in-house tool, supported by video</h2><p class="lead">The studio is deliberately focused. The subtitle tool is used in-house; the two reports below are downloadable as raw output and subtitle files.</p>
-<div class="grid3"><div class="card"><h3>Subtitle Check</h3><p>Checks SRT, WebVTT, and ASS files for punctuation, simplified characters, mainland terms, line length, timing overlaps, repeated characters, stray spaces, and numbers missing from a source list.</p><a class="more" href="subtitle-check.html">Tool details →</a></div><div class="card"><h3>Sample reports</h3><p>Two downloadable reports: a seeded test subtitle file with 15 findings, and the studio video subtitle file with 1 error and 4 warnings. Raw SRT and JSON included.</p><a class="more" href="subtitle-check.html#sample-report">Read the reports →</a></div><div class="card"><h3>AI video briefings</h3><p>Concise briefings on current AI tools and models: capabilities, pricing, limitations, and suitability.</p><a class="more" href="videos.html">About the videos →</a></div></div></section>
-<section><div class="split"><div><p class="eyebrow">How to read the report</p>
-<h2>Every finding points at one caption</h2><p class="lead">The table summarises the test-file report in four columns: caption, severity, code, and finding.</p>
-<ul class="tick"><li>Severity: an error must be fixed before publishing; a warning should be reviewed.</li><li>Code: the rule that fired, such as <span class="nowrap">overlap</span>, <span class="nowrap">too-short</span>, or <span class="nowrap">number-no-source</span>.</li><li>Finding: one short line saying what needs fixing.</li><li>After fixing, re-run the same file and confirm the findings are gone.</li></ul></div>
-<figure class="visual"><a class="thumb-wrap" href="subtitle-check.html#sample-report" style="display:block;text-decoration:none"><div class="mini-wrap"><table class="mini-report"><tr><th>Caption</th><th>Severity</th><th>Code</th><th>Finding</th></tr><tr><td>2</td><td class="sev-warning">Warning</td><td>too-short</td><td>Cue too short</td></tr><tr><td>3</td><td class="sev-error">Error</td><td>overlap</td><td>Captions overlap</td></tr><tr><td>3</td><td class="sev-warning">Warning</td><td>simplified-char</td><td>Simplified characters</td></tr><tr><td>4</td><td class="sev-warning">Warning</td><td>number-no-source</td><td>Number without source</td></tr></table></div></a><span class="thumb-badge">15 findings</span><figcaption>Four findings from the test file. The full report lists all 15.</figcaption></figure></div></section>
-<section style="padding-top:0"><div class="band"><h2>See what the studio tool checks</h2><p>Every check listed here runs in the studio on subtitle files. The sample report shows the exact output format.</p><a class="btn primary" href="subtitle-check.html">See the checks</a></div></section></main>
-<footer><div class="wrap foot"><a class="logo" href="index.html">Mochira<span style="color:var(--accent)">.</span></a>
-<p>Independent studio — an in-house subtitle-checking tool and AI video briefings.</p><nav><a href="subtitle-check.html">Subtitle Check</a><a href="videos.html">Videos</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></footer>
-</body></html>
+
+<div class="hero">
+<p class="eyebrow">Crypto · Stocks · Charting Tools</p>
+<h1>One chart, <em>everything the market is doing</em></h1>
+<p class="lead">Mochira Chart (working name) is the studio's focused charting product: a 916-item indicator catalog, order flow, an AI assistant, backtesting and paper trading — deep-black, collapsible, with the chart always in charge.</p>
+<div class="btn-row"><a class="btn primary" href="product.html">See the product</a><a class="btn ghost" href="indicators.html">916 indicators</a></div>
+<p class="status-note">In development · Not for sale · No pricing or purchase links</p>
+<figure class="shot"><img src="../assets/product-chart.webp" alt="Mochira Chart deep-black interface with BTCUSDT candles, EMA and RSI" width="1600" height="950"><figcaption>Actual development build: BTCUSDT 1h, EMA, RSI. Teal up, red down, panels collapsed by default.</figcaption></figure>
+<div class="stats">
+<div><b>916</b><span>Catalog items</span></div>
+<div><b>17</b><span>Indicator families</span></div>
+<div><b>111</b><span>Basic indicators</span></div>
+<div><b>17</b><span>Order flow tools</span></div>
+</div>
+</div>
+<section><div class="sec-head center"><p class="eyebrow">Features</p><h2>Everything around one chart</h2>
+<p>No tool-switching, no stitched tabs. Indicators, order flow, AI, backtesting and paper trading all orbit the same candles.</p></div>
+<div class="grid3">
+<div class="card"><div class="ic">↗</div><h3>916-item catalog</h3><p>17 families covered name by name: Trend, Momentum, SMC / ICT, Wyckoff, Machine Learning and more. Search, favorite, tune parameters, add to chart.</p><a class="more" href="indicators.html">Browse indicators →</a></div>
+<div class="card"><div class="ic">≋</div><h3>Order flow</h3><p>Footprint, Volume Profile, CVD, Delta, Imbalance, Absorption, order-book heatmap and more — 17 tools to see where size actually traded.</p><a class="more" href="indicators.html#orderflow">See order flow →</a></div>
+<div class="card"><div class="ic">✦</div><h3>AI assistant</h3><p>A left-side chat panel that adds indicators, explains the chart, switches symbols and timeframes. Alerts need your confirmation; it never places orders.</p><a class="more" href="product.html#ai">See the AI panel →</a></div>
+<div class="card"><div class="ic">⟲</div><h3>Backtesting</h3><p>Multiple strategy engines with adjustable fees and slippage, performance metrics, equity curve and trade log. The math is stated in the UI.</p><a class="more" href="product.html#backtest">See backtesting →</a></div>
+<div class="card"><div class="ic">▦</div><h3>Paper trading</h3><p>Local simulated trading and price alerts. Validate the idea with fake money before risking real money.</p><a class="more" href="product.html#paper">See paper trading →</a></div>
+<div class="card"><div class="ic">◧</div><h3>Deep black, collapse-first</h3><p>The chart starts maximized; AI, side panels and the bottom drawer push in only when opened. Easy on the eyes for long sessions.</p><a class="more" href="product.html">See the product →</a></div>
+</div></section>
+<section><div class="split"><div><p class="eyebrow">Indicator library</p><h2>Finding indicators, as fast as search</h2>
+<p>A centered modal with families on the left and details on the right. Every item shows a real computed sparkline and a one-line description before it touches your chart.</p>
+<ul class="tick"><li><b>Real sparklines</b> computed from the current symbol's bars, not decoration.</li><li><b>Honest counts</b>: 17 families with actual item numbers.</li><li><b>Keyboard</b>: / to search, Enter to add, F to favorite, Esc to close.</li></ul></div>
+<figure class="shot" style="margin:0"><img src="../assets/product-indicators.webp" alt="Indicator library modal with 17 families, item list with colored sparklines, and detail pane" width="1600" height="950"><figcaption>Indicator library: 916 items, 17 families, real sparklines.</figcaption></figure></div></section>
+<section><div class="split rev">
+<figure class="shot" style="margin:0"><img src="../assets/product-ai.webp" alt="Left AI assistant panel with greeting and input card beside the chart" width="1600" height="950"><figcaption>Left AI panel: chat, Try Indicator, latest build.</figcaption></figure>
+<div><p class="eyebrow">AI assistant</p><h2>Say it, the chart changes</h2>
+<p>"Add EMA and RSI." "What's the trend here?" The assistant operates the chart and explains. Actions with consequences, like creating alerts, show a confirmation card first.</p>
+<ul class="tick"><li><b>It acts</b>: add/remove indicators, switch symbol and timeframe, open panels.</li><li><b>It has limits</b>: no order placement; alerts need your OK.</li><li><b>Honest status</b>: currently a local rule-based assistant; real AI model integration is in development.</li></ul></div></div></section>
+<section><div class="band"><p class="eyebrow">Status</p><h2>Still being polished. Public when it's ready.</h2>
+<p>The product is in local development and testing — not for sale, with no pricing or purchase links. Real-time stock data and real AI models are not connected yet, and the UI says so plainly.</p>
+<div class="btn-row"><a class="btn primary" href="contact.html">Contact the studio</a><a class="btn ghost" href="about.html">About Mochira</a></div></div></section>
+
+</main>
+<footer><div class="wrap foot"><div><a class="logo" href="index.html"><span class="mark">M</span>Mochira</a>
+<p>Mochira is an independent software studio focused on crypto and stock charting tools. The product is in development and not yet for sale; nothing here is investment advice.</p></div><nav><a href="index.html" class="active">Home</a><a href="product.html" class="">Product</a><a href="indicators.html" class="">Indicators</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></nav></div></footer>
+<script data-goatcounter="https://alphai-muse.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
