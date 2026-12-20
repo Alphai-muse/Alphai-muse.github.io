@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alphai-muse.github.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://alphai-muse.github.io/zh-hant/index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://alphai-muse.github.io/zh-hant/subtitle-check.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alphai-muse.github.io/zh-hant/videos.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://alphai-muse.github.io/zh-hant/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://alphai-muse.github.io/zh-hant/contact.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://alphai-muse.github.io/en/index.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alphai-muse.github.io/en/subtitle-check.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alphai-muse.github.io/en/videos.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://alphai-muse.github.io/en/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://alphai-muse.github.io/en/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://alphai-muse.github.io/</loc></url>
+<url><loc>https://alphai-muse.github.io/zh-hant/index.html</loc></url>
+<url><loc>https://alphai-muse.github.io/zh-hant/product.html</loc></url>
+<url><loc>https://alphai-muse.github.io/zh-hant/indicators.html</loc></url>
+<url><loc>https://alphai-muse.github.io/zh-hant/about.html</loc></url>
+<url><loc>https://alphai-muse.github.io/zh-hant/contact.html</loc></url>
+<url><loc>https://alphai-muse.github.io/en/index.html</loc></url>
+<url><loc>https://alphai-muse.github.io/en/product.html</loc></url>
+<url><loc>https://alphai-muse.github.io/en/indicators.html</loc></url>
+<url><loc>https://alphai-muse.github.io/en/about.html</loc></url>
+<url><loc>https://alphai-muse.github.io/en/contact.html</loc></url>
 </urlset>
