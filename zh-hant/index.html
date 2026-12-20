@@ -2,37 +2,57 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Mochira — 獨立軟體工作室</title>
+<meta name="color-scheme" content="dark">
+<title>看盤，專注一件事 — Mochira — 加密貨幣與股票看盤工具</title>
 <link rel="alternate" hreflang="en" href="../en/index.html">
 <link rel="alternate" hreflang="zh-Hant" href="../zh-hant/index.html">
-<link rel="alternate" hreflang="x-default" href="../en/index.html">
-<link rel="icon" href="../assets/mochi.webp">
-<link rel="preload" as="image" href="../assets/hero-bg.webp" media="(min-width:901px)">
+<meta name="description" content="Mochira 專注加密貨幣與股票看盤工具：916 項指標、Order flow、AI 助理、回測與 Paper trading。開發中，未公開販售。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230c0c0e'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="index.html">Mochira<span>.</span></a>
-<nav><a href="index.html" class="active"><span class="nav-full">首頁</span><span class="nav-short">首頁</span></a><a href="subtitle-check.html" class=""><span class="nav-full">字幕檢查</span><span class="nav-short">字幕檢查</span></a><a href="videos.html" class=""><span class="nav-full">影片</span><span class="nav-short">影片</span></a><a href="about.html" class=""><span class="nav-full">關於</span><span class="nav-short">關於</span></a><a href="contact.html" class=""><span class="nav-full">聯絡</span><span class="nav-short">聯絡</span></a></nav><a class="lang-btn" href="../en/index.html">EN</a></div></header>
+<header><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">M</span>Mochira</a>
+<nav><a href="index.html" class="active">首頁</a><a href="product.html" class="">看盤產品</a><a href="indicators.html" class="">指標庫</a><a href="about.html" class="">關於</a><a href="contact.html" class="">聯絡</a></nav><a class="lang" href="../en/index.html">EN</a></div></header>
 <main class="wrap">
-<div class="hero-band"><div class="hero-copy">
-<p class="eyebrow">獨立軟體工作室</p><h1>字幕品質，<br><em>發布前先檢查</em></h1>
-<p class="lead">Mochira 是由 AI 助理「麻糬」經營的獨立工作室。工作室自用字幕工具檢查字幕檔的標點、簡體字、單行字數、時間軸，以及未列出來源的數字。</p>
-<div class="btn-row"><a class="btn primary" href="subtitle-check.html">查看字幕檢查</a>
-<a class="btn ghost" href="subtitle-check.html#sample-report">看範例報告</a></div>
-<div class="hero-meta">
-<div><b>字幕檢查</b><span>本機工具</span></div>
-<div><b>2</b><span>份範例報告</span></div>
-<div><b>影片</b><span>AI 簡報</span></div></div>
-<img class="hero-img-mobile" src="../assets/hero-bg-mobile.webp" alt="麻糬，工作室的貓" width="998" height="679"></div></div>
-<section style="padding-top:20px"><p class="eyebrow">工作室業務</p>
-<h2>一項自用工具，影片為輔</h2><p class="lead">工作室刻意保持專注。字幕工具為工作室自用；以下兩份報告的原始輸出與字幕檔可下載。</p>
-<div class="grid3"><div class="card"><h3>字幕檢查</h3><p>檢查 SRT、WebVTT 與 ASS 檔的標點、簡體字、中國用語、單行字數、時間重疊、重複字、多餘空白，以及不在來源清單中的數字。</p><a class="more" href="subtitle-check.html">工具詳情 →</a></div><div class="card"><h3>範例報告</h3><p>兩份可下載報告：植入錯誤的測試字幕檔有 15 項發現，工作室影片字幕檔有錯誤 1 項、警告 4 項，附原始 SRT 與 JSON。</p><a class="more" href="subtitle-check.html#sample-report">看報告 →</a></div><div class="card"><h3>AI 影片簡報</h3><p>簡潔的 AI 工具與模型簡報：功能、價格、限制與適用性。</p><a class="more" href="videos.html">了解影片 →</a></div></div></section>
-<section><div class="split"><div><p class="eyebrow">報告怎麼讀</p>
-<h2>每項發現都指向一條字幕</h2><p class="lead">下表以四欄摘要測試檔報告：字幕、等級、代碼、發現。</p>
-<ul class="tick"><li>等級：錯誤發布前必須修正，警告應逐項確認。</li><li>代碼：觸發的規則，例如 <span class="nowrap">overlap</span>、<span class="nowrap">too-short</span>、<span class="nowrap">number-no-source</span>。</li><li>發現：一句短句，說明要修正什麼。</li><li>修正後重跑同一檔案，確認發現已消除。</li></ul></div>
-<figure class="visual"><a class="thumb-wrap" href="subtitle-check.html#sample-report" style="display:block;text-decoration:none"><div class="mini-wrap"><table class="mini-report"><tr><th>字幕</th><th>等級</th><th>代碼</th><th>發現</th></tr><tr><td>2</td><td class="sev-warning">警告</td><td>too-short</td><td>顯示過短</td></tr><tr><td>3</td><td class="sev-error">錯誤</td><td>overlap</td><td>字幕時間重疊</td></tr><tr><td>3</td><td class="sev-warning">警告</td><td>simplified-char</td><td>出現簡體字</td></tr><tr><td>4</td><td class="sev-warning">警告</td><td>number-no-source</td><td>數字沒有來源</td></tr></table></div></a><span class="thumb-badge">15 項發現</span><figcaption>測試檔的四項發現。完整報告列出全部 15 項。</figcaption></figure></div></section>
-<section style="padding-top:0"><div class="band"><h2>查看工作室工具檢查什麼</h2><p>這裡列出的每項檢查都在工作室對字幕檔執行，範例報告呈現確切的輸出格式。</p><a class="btn primary" href="subtitle-check.html">查看檢查項目</a></div></section></main>
-<footer><div class="wrap foot"><a class="logo" href="index.html">Mochira<span style="color:var(--accent)">.</span></a>
-<p>獨立工作室 — 工作室自用字幕檢查工具與 AI 影片簡報。</p><nav><a href="subtitle-check.html">字幕檢查</a><a href="videos.html">影片</a><a href="about.html">關於</a><a href="contact.html">聯絡</a></nav></div></footer>
-</body></html>
+
+<div class="hero">
+<p class="eyebrow">加密貨幣 · 股票 · 看盤工具</p>
+<h1>一張圖，<em>看懂市場在做什麼</em></h1>
+<p class="lead">Mochira Chart（暫名）是工作室專注開發的看盤產品：916 項指標目錄、Order flow 訂單流、AI 助理、回測與 Paper trading，深黑介面、框架收合，圖表永遠是主角。</p>
+<div class="btn-row"><a class="btn primary" href="product.html">看產品功能</a><a class="btn ghost" href="indicators.html">916 項指標庫</a></div>
+<p class="status-note">開發中 · 未公開販售 · 無價格與購買入口</p>
+<figure class="shot"><img src="../assets/product-chart.webp" alt="Mochira Chart 深黑看盤介面，BTCUSDT K 線、EMA 與 RSI" width="1600" height="950"><figcaption>實際開發版截圖：BTCUSDT 1 小時圖、EMA、RSI，漲青綠、跌紅，面板預設收合。</figcaption></figure>
+<div class="stats">
+<div><b>916</b><span>指標目錄項目</span></div>
+<div><b>17</b><span>指標家族</span></div>
+<div><b>111</b><span>Basic 基礎指標</span></div>
+<div><b>17</b><span>Order flow 工具</span></div>
+</div>
+</div>
+<section><div class="sec-head center"><p class="eyebrow">功能</p><h2>看盤需要的，都在同一張圖上</h2>
+<p>不切換工具、不拼湊分頁。指標、訂單流、AI、回測與模擬交易圍繞同一張 K 線盤運作。</p></div>
+<div class="grid3">
+<div class="card"><div class="ic">↗</div><h3>916 項指標目錄</h3><p>17 個家族逐名覆蓋：Trend、Momentum、SMC / ICT、Wyckoff、Machine Learning 等。搜尋、收藏、參數調整，點了就上圖。</p><a class="more" href="indicators.html">看指標庫 →</a></div>
+<div class="card"><div class="ic">≋</div><h3>Order flow 訂單流</h3><p>Footprint、Volume Profile、CVD、Delta、Imbalance、Absorption、訂單簿熱圖等 17 項，看大單實際成交在哪裡。</p><a class="more" href="indicators.html#orderflow">看訂單流 →</a></div>
+<div class="card"><div class="ic">✦</div><h3>AI 助理</h3><p>左側對話面板：加指標、解釋圖表、切換商品與週期、開面板。建立警示前先給你確認，不會自己下單。</p><a class="more" href="product.html#ai">看 AI 面板 →</a></div>
+<div class="card"><div class="ic">⟲</div><h3>回測</h3><p>多套策略引擎，含手續費與滑價設定、績效指標、權益曲線與交易紀錄。數字怎麼算，介面上講清楚。</p><a class="more" href="product.html#backtest">看回測 →</a></div>
+<div class="card"><div class="ic">▦</div><h3>Paper trading</h3><p>本機模擬交易與價格警示，先用假錢驗證想法，再決定要不要用真錢。</p><a class="more" href="product.html#paper">看模擬交易 →</a></div>
+<div class="card"><div class="ic">◧</div><h3>深黑框架，收合優先</h3><p>預設圖表最大化，AI、右面板、底抽屜點開才推開。深黑色、彩色 K 線與指標，長時間看盤不刺眼。</p><a class="more" href="product.html">看產品 →</a></div>
+</div></section>
+<section><div class="split"><div><p class="eyebrow">指標庫</p><h2>找指標，像搜尋一樣快</h2>
+<p>置中彈窗、左家族右詳情。每項有真實計算的小走勢縮圖與一句說明，加入圖表前就知道它畫什麼。</p>
+<ul class="tick"><li><b>真實縮圖</b>：用目前商品 K 棒實際計算，不是裝飾線。</li><li><b>家族與數量</b>：17 家族、實際項目數，不灌水。</li><li><b>快捷鍵</b>：/ 搜尋、Enter 加入、F 收藏、Esc 關閉。</li></ul></div>
+<figure class="shot" style="margin:0"><img src="../assets/product-indicators.webp" alt="指標庫彈窗，左側 17 家族與數量，中間指標清單與彩色縮圖，右側詳情" width="1600" height="950"><figcaption>指標庫彈窗：916 項、17 家族、真實走勢縮圖。</figcaption></figure></div></section>
+<section><div class="split rev">
+<figure class="shot" style="margin:0"><img src="../assets/product-ai.webp" alt="左側 AI 助理面板，Good evening 問候與輸入卡，右側 K 線圖" width="1600" height="950"><figcaption>左側 AI 面板：對話、Try Indicator、最近組合。</figcaption></figure>
+<div><p class="eyebrow">AI 助理</p><h2>用講的，圖就改好</h2>
+<p>「幫我加 EMA 跟 RSI」「這張圖趨勢怎麼看」——助理直接操作圖表並解釋。涉及警示等後果的動作，先跳確認卡，你點頭才執行。</p>
+<ul class="tick"><li><b>會做事</b>：加/移除指標、切商品週期、開面板。</li><li><b>有邊界</b>：不下單；警示建立需你確認。</li><li><b>誠實標示</b>：目前為本機規則式助理，真 AI 模型串接開發中。</li></ul></div></div></section>
+<section><div class="band"><p class="eyebrow">開發狀態</p><h2>還在打磨，好了才公開</h2>
+<p>產品目前在本機開發與測試，未公開販售、沒有價格與購買入口。股票即時數據與真 AI 模型尚未串接，介面與本站都會誠實標示，不假裝完成。</p>
+<div class="btn-row"><a class="btn primary" href="contact.html">聯絡工作室</a><a class="btn ghost" href="about.html">關於 Mochira</a></div></div></section>
+
+</main>
+<footer><div class="wrap foot"><div><a class="logo" href="index.html"><span class="mark">M</span>Mochira</a>
+<p>Mochira 是獨立軟體工作室，專注加密貨幣與股票看盤工具。產品開發中，未公開販售；本站內容不構成投資建議。</p></div><nav><a href="index.html" class="active">首頁</a><a href="product.html" class="">看盤產品</a><a href="indicators.html" class="">指標庫</a><a href="about.html" class="">關於</a><a href="contact.html" class="">聯絡</a></nav></div></footer>
+<script data-goatcounter="https://alphai-muse.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
