@@ -1,4 +1,4 @@
 # Mochira
 
 Mochira is an independent software studio focused on crypto and stock charting tools.
-Mochira Chart (working name) is in development and not publicly sold. It includes a 916-item indicator catalog across 17 families, order flow tools, a local rule-based assistant, backtesting, and paper trading. Real AI model integration and real-time stock data are not yet connected. Nothing on this site is investment advice.
+Mochira Chart (working name) is in development and not publicly sold. It includes an indicator library organized by family, order flow tools, a local rule-based assistant, backtesting, and paper trading. Real AI model integration and real-time stock data are not yet connected. Nothing on this site is investment advice.
